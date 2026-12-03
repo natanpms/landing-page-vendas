@@ -1,0 +1,36 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-ink: #08080a;
+  --color-ink-soft: #111114;
+  --color-ink-line: #26262c;
+  --color-blood: #e11d2a;
+  --color-blood-dark: #a1131d;
+  --color-bone: #f4f4f5;
+
+  --font-display: 'Anton', 'Arial Narrow', system-ui, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-ink text-bone font-sans antialiased;
+    /* a landing com seções full-bleed quebra se o eixo X rolar */
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display tracking-tight uppercase;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-blood;
+  }
+}
+
+@utility text-stroke {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--color-ink-line);
+}
