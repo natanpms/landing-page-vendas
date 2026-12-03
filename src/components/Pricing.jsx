@@ -62,7 +62,7 @@ export default function Pricing() {
 
       <RevealGroup
         variants={stagger(0.1)}
-        className="snap-row mt-12 -mx-5 gap-4 px-5 pb-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4"
+        className="snap-row mt-8 -mx-5 gap-4 px-5 sm:mx-0 sm:mt-12 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:p-0 lg:grid-cols-4"
       >
         {plans.map((plan) => (
           <PlanCard key={plan.id} plan={plan} method={method} />
@@ -103,7 +103,7 @@ function PlanCard({ plan, method }) {
       variants={scaleIn}
       whileHover={{ y: -10 }}
       transition={{ type: 'spring', stiffness: 300, damping: 24 }}
-      className={`relative flex min-w-[78%] shrink-0 snap-center flex-col rounded-3xl border p-7 sm:min-w-0 sm:shrink ${
+      className={`relative flex w-[82%] shrink-0 snap-start flex-col rounded-3xl border p-7 sm:w-auto sm:shrink ${
         plan.featured
           ? 'border-blood bg-gradient-to-b from-blood/15 to-ink-soft'
           : 'border-ink-line bg-ink-soft/50'

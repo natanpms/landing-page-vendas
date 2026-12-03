@@ -4,6 +4,7 @@ import Hero from './components/Hero'
 import Marquee from './components/Marquee'
 import Benefits from './components/Benefits'
 import Pricing from './components/Pricing'
+import BeforeAfter from './components/BeforeAfter'
 import Steps from './components/Steps'
 import AppShowcase from './components/AppShowcase'
 import Testimonials from './components/Testimonials'
@@ -21,6 +22,7 @@ export default function App() {
         <Marquee />
         <Benefits />
         <Pricing />
+        <BeforeAfter />
         <Steps />
         <AppShowcase />
         <Testimonials />

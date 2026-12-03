@@ -6,7 +6,8 @@ export default function Marquee() {
   const items = [...marquee, ...marquee]
 
   return (
-    <div className="border-y border-ink-line bg-ink-soft/40 py-5">
+    /* overflow-hidden é obrigatório: a faixa duplicada é mais larga que a viewport */
+    <div className="overflow-hidden border-y border-ink-line bg-ink-soft/40 py-5">
       <motion.div
         animate={{ x: ['0%', '-50%'] }}
         transition={{ duration: 22, repeat: Infinity, ease: 'linear' }}

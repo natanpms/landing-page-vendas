@@ -13,10 +13,17 @@
 }
 
 @layer base {
+  /*
+   * `clip` (e não `hidden`, e nunca no body): hidden no body transforma o body em
+   * contêiner de rolagem, o que no mobile quebra o header fixo e o useScroll do
+   * documento. `clip` só corta o excesso horizontal e mantém o html como scroller.
+   */
+  html {
+    overflow-x: clip;
+  }
+
   body {
     @apply bg-ink text-bone font-sans antialiased;
-    /* a landing com seções full-bleed quebra se o eixo X rolar */
-    overflow-x: hidden;
   }
 
   h1,
@@ -39,11 +46,19 @@
   }
 }
 
-/* carrossel mobile: rolagem horizontal com snap, sem barra visível */
+/*
+ * Carrossel mobile: rolagem horizontal com snap, sem barra visível.
+ * - scroll-padding casa com o px-5 do container, senão o primeiro e o último card
+ *   nunca encostam na borda certa ao dar snap;
+ * - overflow-x: auto também corta o eixo Y, então o padding vertical é o que deixa
+ *   badge e hover do card aparecerem.
+ */
 @utility snap-row {
   display: flex;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
+  scroll-padding-inline: 1.25rem;
+  padding-block: 1.25rem;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
 

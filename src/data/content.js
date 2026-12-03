@@ -24,6 +24,7 @@ export const brand = {
 
 export const nav = [
   { label: 'Planos', href: '#planos' },
+  { label: 'Resultados', href: '#resultados' },
   { label: 'Como funciona', href: '#como-funciona' },
   { label: 'App', href: '#app' },
   { label: 'Depoimentos', href: '#depoimentos' },
@@ -92,6 +93,57 @@ export const plans = [
   { id: 'semestral', name: 'Semestral', months: 6, monthly: 17900 },
   { id: 'trimestral', name: 'Trimestral', months: 3, monthly: 20900 },
   { id: 'mensal', name: 'Mensal', months: 1, monthly: 23900 },
+]
+
+/**
+ * Antes/depois: fotos ILUSTRATIVAS do Unsplash (livres para uso), não são clientes reais.
+ * `img()` monta a URL já recortada no tamanho que o card usa.
+ */
+const img = (id) => `https://images.unsplash.com/${id}?w=620&h=820&fit=crop&q=70`
+
+export const transformations = [
+  {
+    name: 'Marina S.',
+    result: '-14 kg',
+    time: '7 meses',
+    before: img('photo-1518611012118-696072aa579a'),
+    after: img('photo-1594381898411-846e7d193883'),
+  },
+  {
+    name: 'Rafael T.',
+    result: '+8 kg de massa',
+    time: '4 meses',
+    before: img('photo-1517836357463-d25dfeac3438'),
+    after: img('photo-1581009146145-b5ef050c2e1e'),
+  },
+  {
+    name: 'Juliana P.',
+    result: '-9 kg',
+    time: '6 meses',
+    before: img('photo-1544367567-0f2fcb009e0b'),
+    after: img('photo-1532384748853-8f54a8f476e2'),
+  },
+  {
+    name: 'Diego M.',
+    result: 'Primeiro palco',
+    time: '10 meses',
+    before: img('photo-1571019613454-1cb2f99b2d8b'),
+    after: img('photo-1526506118085-60ce8714f8c5'),
+  },
+  {
+    name: 'Carla R.',
+    result: '-6 kg pós-parto',
+    time: '5 meses',
+    before: img('photo-1546483875-ad9014c88eba'),
+    after: img('photo-1550345332-09e3ac987658'),
+  },
+  {
+    name: 'Bruno A.',
+    result: 'Exames normalizados',
+    time: '5 meses',
+    before: img('photo-1552674605-db6ffd4facb5'),
+    after: img('photo-1583454110551-21f2fa2afe61'),
+  },
 ]
 
 export const steps = [

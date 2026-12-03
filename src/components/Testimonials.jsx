@@ -26,15 +26,15 @@ export default function Testimonials() {
 
       <RevealGroup
         variants={stagger(0.08)}
-        className="snap-row mt-16 -mx-5 gap-4 px-5 pb-4 md:mx-0 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-3"
+        className="snap-row mt-12 -mx-5 gap-4 px-5 sm:mx-0 sm:mt-16 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:p-0 lg:grid-cols-3"
       >
         {testimonials.map((t) => (
           <RevealItem
             key={t.name}
             variants={fadeUp}
-            whileHover={{ y: -6, rotate: -0.6 }}
+            whileHover={{ y: -6 }}
             transition={{ type: 'spring', stiffness: 280, damping: 20 }}
-            className="flex min-w-[82%] shrink-0 snap-center flex-col rounded-3xl border border-ink-line bg-ink-soft/50 p-7 md:min-w-0 md:shrink"
+            className="flex w-[82%] shrink-0 snap-start flex-col rounded-3xl border border-ink-line bg-ink-soft/50 p-7 sm:w-auto sm:shrink"
           >
             <FaQuoteLeft className="h-6 w-6 text-blood/30" aria-hidden />
             <p className="mt-4 text-sm leading-relaxed text-bone/70">{t.text}</p>

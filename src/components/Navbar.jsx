@@ -35,11 +35,14 @@ export default function Navbar() {
         transition={{ duration: 0.3 }}
         className="border-b backdrop-blur-xl"
       >
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
-          <a href="#topo" className="font-display text-xl uppercase tracking-tight">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-4">
+          <a
+            href="#topo"
+            className="flex min-w-0 shrink items-center font-display text-xl uppercase tracking-tight"
+          >
             {brand.name}
             <span className="text-blood">.</span>
-            <span className="ml-1 font-sans text-[10px] font-semibold tracking-[0.3em] text-bone/40">
+            <span className="ml-1 hidden font-sans text-[10px] font-semibold tracking-[0.3em] text-bone/40 sm:inline">
               {brand.suffix}
             </span>
           </a>
@@ -57,17 +60,19 @@ export default function Navbar() {
             ))}
           </nav>
 
-          <div className="flex items-center gap-3">
-            <Button href="#planos" className="hidden lg:inline-flex">
-              Quero começar
-            </Button>
+          <div className="flex shrink-0 items-center gap-3">
+            {/* o display vive no wrapper: `hidden` na className do Button conflitaria com o
+                `inline-flex` da base dele */}
+            <div className="hidden lg:block">
+              <Button href="#planos">Quero começar</Button>
+            </div>
             <button
               type="button"
               onClick={() => setOpen((v) => !v)}
               aria-expanded={open}
               aria-controls="menu-mobile"
               aria-label="Abrir menu"
-              className="flex h-10 w-10 flex-col items-center justify-center gap-1.5 rounded-full border border-ink-line lg:hidden"
+              className="flex h-10 w-10 shrink-0 flex-col items-center justify-center gap-1.5 rounded-full border border-ink-line lg:hidden"
             >
               <motion.span
                 animate={open ? { rotate: 45, y: 4 } : { rotate: 0, y: 0 }}

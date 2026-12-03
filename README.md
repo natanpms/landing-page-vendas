@@ -33,6 +33,7 @@ src/
 | Benefícios | reveal em stagger, hover elevando o card, ícone girando |
 | Números | contadores animam ao entrar na tela |
 | Planos | pill de pagamento com `layoutId`, preço trocando com `AnimatePresence`, badge pulsando |
+| Antes e depois | galeria horizontal: seção alta + conteúdo sticky, a fileira de cards anda no X conforme a página rola (distância medida, não em %), com zoom lento nas fotos |
 | Como funciona | linha vertical que preenche conforme o scroll da seção |
 | App | mockup flutuando, telas em crossfade automático |
 | Depoimentos | grid em stagger, hover com leve rotação |
