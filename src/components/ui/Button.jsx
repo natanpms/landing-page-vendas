@@ -29,7 +29,7 @@ export default function Button({
       whileHover={{ y: -2, scale: 1.02 }}
       whileTap={{ scale: 0.97 }}
       transition={{ type: 'spring', stiffness: 420, damping: 24 }}
-      className={`inline-flex items-center justify-center gap-2 rounded-full font-semibold uppercase tracking-wide transition-colors ${styles[variant]} ${sizes[size]} ${className}`}
+      className={`inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-semibold uppercase tracking-wide transition-colors ${styles[variant]} ${sizes[size]} ${className}`}
       {...(external ? { target: '_blank', rel: 'noreferrer' } : null)}
       {...props}
     >

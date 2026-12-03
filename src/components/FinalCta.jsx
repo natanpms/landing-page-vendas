@@ -43,7 +43,13 @@ export default function FinalCta() {
           <Button href="#planos" size="lg">
             Ver planos
           </Button>
-          <Button href={brand.whatsapp} variant="light" size="lg">
+          {/* rótulo longo: encolhe a fonte no mobile em vez de quebrar em duas linhas */}
+          <Button
+            href={brand.whatsapp}
+            variant="light"
+            size="lg"
+            className="px-5 text-xs sm:px-8 sm:text-base"
+          >
             <FaWhatsapp className="h-5 w-5" />
             Tirar dúvida no WhatsApp
           </Button>

@@ -4,14 +4,19 @@ import { transformations } from '../data/content'
 import { fadeUp, stagger } from '../lib/motion'
 import { RevealGroup, RevealItem } from './ui/Reveal'
 
+/* a coluna passa por trás de um recorte com as pontas esmaecidas */
+const FADE_MASK =
+  'linear-gradient(to bottom, transparent, black 10%, black 90%, transparent)'
+
 /**
- * Galeria horizontal: a seção é alta, o conteúdo fica sticky e a fileira de cards
- * anda no eixo X conforme a página rola. A distância é medida (não chutada em %),
- * senão o último card nunca chega na borda em telas largas.
+ * Galeria vertical: a seção é alta, o conteúdo fica sticky e a coluna de cards
+ * sobe no eixo Y conforme a página rola. A distância é medida (não chutada em %),
+ * senão o último card nunca chega ao fim do recorte.
  */
 export default function BeforeAfter() {
   const sectionRef = useRef(null)
-  const rowRef = useRef(null)
+  const viewportRef = useRef(null)
+  const columnRef = useRef(null)
   const [travel, setTravel] = useState(0)
   const reduced = useReducedMotion()
 
@@ -23,8 +28,11 @@ export default function BeforeAfter() {
 
     // medir é justamente o caso em que o setState no efeito é necessário
     const measure = () => {
-      const el = rowRef.current
-      if (el) setTravel(Math.max(0, el.scrollWidth - el.clientWidth))
+      const column = columnRef.current
+      const viewport = viewportRef.current
+      if (column && viewport) {
+        setTravel(Math.max(0, column.scrollHeight - viewport.clientHeight))
+      }
     }
     measure()
     window.addEventListener('resize', measure)
@@ -35,7 +43,7 @@ export default function BeforeAfter() {
     target: sectionRef,
     offset: ['start start', 'end end'],
   })
-  const x = useSpring(useTransform(scrollYProgress, [0, 1], [0, -travel]), {
+  const y = useSpring(useTransform(scrollYProgress, [0, 1], [0, -travel]), {
     stiffness: 120,
     damping: 30,
     restDelta: 0.5,
@@ -49,8 +57,8 @@ export default function BeforeAfter() {
       style={{ height: `calc(100dvh + ${travel}px)` }}
       className="relative"
     >
-      <div className="sticky top-0 flex h-dvh flex-col justify-center overflow-hidden py-20">
-        <RevealGroup variants={stagger(0.1)} className="mx-auto w-full max-w-6xl px-5">
+      <div className="sticky top-0 mx-auto flex h-dvh max-w-6xl flex-col gap-6 overflow-hidden px-5 pt-24 pb-10 lg:grid lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-16 lg:pt-20">
+        <RevealGroup variants={stagger(0.1)} className="shrink-0">
           <RevealItem
             as="span"
             variants={fadeUp}
@@ -66,34 +74,40 @@ export default function BeforeAfter() {
           </RevealItem>
         </RevealGroup>
 
-        <motion.div
-          ref={rowRef}
-          style={{ x }}
-          className={`mt-10 flex gap-5 px-5 ${reduced ? 'snap-row' : ''}`}
+        {/* altura explícita: como grid item (lg) um `flex-1` não valeria e a coluna
+            inteira caberia no recorte, zerando a distância a percorrer */}
+        <div
+          ref={viewportRef}
+          style={{ maskImage: FADE_MASK, WebkitMaskImage: FADE_MASK }}
+          className={`h-[58dvh] min-h-0 lg:h-[76dvh] ${reduced ? 'overflow-y-auto' : 'overflow-hidden'}`}
         >
-          {transformations.map((t) => (
-            <article
-              key={t.name}
-              className="w-[260px] shrink-0 snap-start sm:w-[340px]"
-            >
-              <div className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-ink-line bg-ink-line">
-                <Shot src={t.before} alt={`${t.name} antes da consultoria`} label="Antes" zoom={zoom} />
-                <Shot
-                  src={t.after}
-                  alt={`${t.name} depois da consultoria`}
-                  label="Depois"
-                  zoom={zoom}
-                  highlight
-                />
-              </div>
-              <div className="mt-4 flex items-baseline justify-between gap-3">
-                <p className="font-display text-xl uppercase">{t.name}</p>
-                <p className="text-xs uppercase tracking-[0.15em] text-bone/40">{t.time}</p>
-              </div>
-              <p className="mt-1 text-sm font-semibold text-blood">{t.result}</p>
-            </article>
-          ))}
-        </motion.div>
+          <motion.div ref={columnRef} style={{ y }} className="flex flex-col gap-5">
+            {transformations.map((t) => (
+              <article key={t.name} className="mx-auto w-full max-w-md">
+                <div className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-ink-line bg-ink-line">
+                  <Shot
+                    src={t.before}
+                    alt={`${t.name} antes da consultoria`}
+                    label="Antes"
+                    zoom={zoom}
+                  />
+                  <Shot
+                    src={t.after}
+                    alt={`${t.name} depois da consultoria`}
+                    label="Depois"
+                    zoom={zoom}
+                    highlight
+                  />
+                </div>
+                <div className="mt-3 flex items-baseline justify-between gap-3">
+                  <p className="font-display text-xl uppercase">{t.name}</p>
+                  <p className="text-xs uppercase tracking-[0.15em] text-bone/40">{t.time}</p>
+                </div>
+                <p className="mt-1 text-sm font-semibold text-blood">{t.result}</p>
+              </article>
+            ))}
+          </motion.div>
+        </div>
       </div>
     </section>
   )
@@ -101,7 +115,7 @@ export default function BeforeAfter() {
 
 function Shot({ src, alt, label, zoom, highlight = false }) {
   return (
-    <figure className="relative aspect-[3/4] overflow-hidden bg-ink">
+    <figure className="relative aspect-[4/5] overflow-hidden bg-ink">
       <motion.img
         src={src}
         alt={alt}
