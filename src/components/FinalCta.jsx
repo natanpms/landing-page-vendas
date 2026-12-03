@@ -1,4 +1,5 @@
 import { motion } from 'motion/react'
+import { FaWhatsapp } from 'react-icons/fa'
 import { brand } from '../data/content'
 import { fadeUp, stagger } from '../lib/motion'
 import Button from './ui/Button'
@@ -43,6 +44,7 @@ export default function FinalCta() {
             Ver planos
           </Button>
           <Button href={brand.whatsapp} variant="light" size="lg">
+            <FaWhatsapp className="h-5 w-5" />
             Tirar dúvida no WhatsApp
           </Button>
         </RevealItem>

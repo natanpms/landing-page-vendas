@@ -1,8 +1,11 @@
 import { useRef } from 'react'
 import { motion, useScroll, useSpring, useTransform } from 'motion/react'
+import { FaWhatsapp } from 'react-icons/fa'
+import { TbTrendingDown, TbTrendingUp } from 'react-icons/tb'
 import { brand, hero } from '../data/content'
 import { EASE, stagger } from '../lib/motion'
 import Button from './ui/Button'
+import Check from './ui/Check'
 
 const line = {
   hidden: { opacity: 0, y: '60%' },
@@ -76,6 +79,7 @@ export default function Hero() {
               {hero.primaryCta}
             </Button>
             <Button href={brand.whatsapp} variant="ghost" size="lg">
+              <FaWhatsapp className="h-5 w-5" />
               Falar no WhatsApp
             </Button>
           </motion.div>
@@ -86,7 +90,7 @@ export default function Hero() {
           >
             {hero.bullets.map((b) => (
               <motion.li key={b} variants={line} className="flex items-center gap-2">
-                <span className="text-blood">✓</span>
+                <Check />
                 {b}
               </motion.li>
             ))}
@@ -154,9 +158,7 @@ function HeroCard() {
             {['Dieta + treino individualizados', 'Ajuste a cada 15 dias', 'App FORJA incluso'].map(
               (item) => (
                 <li key={item} className="flex items-center gap-3">
-                  <span className="grid h-5 w-5 place-items-center rounded-full bg-blood/15 text-[10px] text-blood">
-                    ✓
-                  </span>
+                  <Check />
                   {item}
                 </li>
               ),
@@ -166,10 +168,12 @@ function HeroCard() {
       </motion.div>
 
       <FloatingBadge className="-left-6 top-10" delay={0}>
-        🔥 -14 kg
+        <TbTrendingDown className="h-4 w-4 text-blood" />
+        -14 kg em 7 meses
       </FloatingBadge>
       <FloatingBadge className="-right-4 bottom-12" delay={1.2}>
-        💪 +8 kg massa
+        <TbTrendingUp className="h-4 w-4 text-blood" />
+        +8 kg de massa
       </FloatingBadge>
     </motion.div>
   )
@@ -180,7 +184,7 @@ function FloatingBadge({ children, className, delay }) {
     <motion.div
       animate={{ y: [0, -12, 0] }}
       transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut', delay }}
-      className={`absolute hidden rounded-2xl border border-ink-line bg-ink-soft/90 px-4 py-2 text-sm font-semibold backdrop-blur sm:block ${className}`}
+      className={`absolute hidden items-center gap-2 rounded-2xl border border-ink-line bg-ink-soft/90 px-4 py-2 text-sm font-semibold backdrop-blur sm:flex ${className}`}
     >
       {children}
     </motion.div>

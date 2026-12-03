@@ -8,6 +8,7 @@ import {
   FiShield,
   FiTarget,
 } from 'react-icons/fi'
+import { TbBarbell, TbHeadset, TbSalad } from 'react-icons/tb'
 
 /**
  * Todo o conteúdo da landing em um único lugar — trocar copy/preço não exige mexer em componente.
@@ -58,17 +59,17 @@ export const marquee = [
 
 export const benefits = [
   {
-    icon: '🍽️',
+    icon: TbSalad,
     title: 'Dieta que você sustenta',
     text: 'Plano montado com os alimentos que você já come, com substituições para cada refeição e macros calculados na sua realidade.',
   },
   {
-    icon: '🏋️',
+    icon: TbBarbell,
     title: 'Treino sob medida',
     text: 'Periodização para o seu tempo, equipamento disponível e nível atual — com vídeo de execução em cada exercício.',
   },
   {
-    icon: '💬',
+    icon: TbHeadset,
     title: 'Acompanhamento de perto',
     text: 'Dúvida no mercado, no restaurante ou na academia: você fala direto com o time e tem resposta em até 24 horas.',
   },

@@ -4,6 +4,7 @@ import { included, plans } from '../data/content'
 import { brl, planPricing } from '../lib/price'
 import { fadeUp, scaleIn, stagger } from '../lib/motion'
 import Button from './ui/Button'
+import Check from './ui/Check'
 import SectionHeading from './ui/SectionHeading'
 import { RevealGroup, RevealItem } from './ui/Reveal'
 
@@ -61,7 +62,7 @@ export default function Pricing() {
 
       <RevealGroup
         variants={stagger(0.1)}
-        className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4"
+        className="snap-row mt-12 -mx-5 gap-4 px-5 pb-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4"
       >
         {plans.map((plan) => (
           <PlanCard key={plan.id} plan={plan} method={method} />
@@ -83,9 +84,7 @@ export default function Pricing() {
               variants={fadeUp}
               className="flex items-start gap-3 text-sm text-bone/70"
             >
-              <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-blood/15 text-[10px] text-blood">
-                ✓
-              </span>
+              <Check className="mt-0.5" />
               {item}
             </RevealItem>
           ))}
@@ -104,7 +103,7 @@ function PlanCard({ plan, method }) {
       variants={scaleIn}
       whileHover={{ y: -10 }}
       transition={{ type: 'spring', stiffness: 300, damping: 24 }}
-      className={`relative flex flex-col rounded-3xl border p-7 ${
+      className={`relative flex min-w-[78%] shrink-0 snap-center flex-col rounded-3xl border p-7 sm:min-w-0 sm:shrink ${
         plan.featured
           ? 'border-blood bg-gradient-to-b from-blood/15 to-ink-soft'
           : 'border-ink-line bg-ink-soft/50'

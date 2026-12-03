@@ -1,3 +1,4 @@
+import { FaQuoteLeft } from 'react-icons/fa'
 import { testimonials } from '../data/content'
 import { fadeUp, stagger } from '../lib/motion'
 import { RevealGroup, RevealItem } from './ui/Reveal'
@@ -23,17 +24,20 @@ export default function Testimonials() {
         subtitle="Resultados reais levam tempo e constância. Estes são de alunos com 4 meses ou mais de acompanhamento."
       />
 
-      <RevealGroup variants={stagger(0.08)} className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <RevealGroup
+        variants={stagger(0.08)}
+        className="snap-row mt-16 -mx-5 gap-4 px-5 pb-4 md:mx-0 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-3"
+      >
         {testimonials.map((t) => (
           <RevealItem
             key={t.name}
             variants={fadeUp}
             whileHover={{ y: -6, rotate: -0.6 }}
             transition={{ type: 'spring', stiffness: 280, damping: 20 }}
-            className="flex flex-col rounded-3xl border border-ink-line bg-ink-soft/50 p-7"
+            className="flex min-w-[82%] shrink-0 snap-center flex-col rounded-3xl border border-ink-line bg-ink-soft/50 p-7 md:min-w-0 md:shrink"
           >
-            <p className="font-display text-5xl leading-none text-blood/30">“</p>
-            <p className="-mt-4 text-sm leading-relaxed text-bone/70">{t.text}</p>
+            <FaQuoteLeft className="h-6 w-6 text-blood/30" aria-hidden />
+            <p className="mt-4 text-sm leading-relaxed text-bone/70">{t.text}</p>
             <div className="mt-6 flex items-center gap-3 border-t border-ink-line pt-5">
               <span
                 aria-hidden

@@ -1,6 +1,8 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/react'
+import { FiArrowUpRight } from 'react-icons/fi'
 import { brand, nav } from '../data/content'
+import { EASE, fadeUp, stagger } from '../lib/motion'
 import Button from './ui/Button'
 
 export default function Navbar() {
@@ -9,6 +11,14 @@ export default function Navbar() {
   const { scrollY } = useScroll()
 
   useMotionValueEvent(scrollY, 'change', (y) => setScrolled(y > 40))
+
+  // o menu mobile cobre a tela: travar o scroll do body evita rolar o conteúdo atrás
+  useEffect(() => {
+    document.body.style.overflow = open ? 'hidden' : ''
+    return () => {
+      document.body.style.overflow = ''
+    }
+  }, [open])
 
   return (
     <motion.header
@@ -76,33 +86,41 @@ export default function Navbar() {
         {open && (
           <motion.nav
             id="menu-mobile"
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.3 }}
-            className="overflow-hidden border-b border-ink-line bg-ink/95 backdrop-blur-xl lg:hidden"
+            initial={{ opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.25, ease: EASE }}
+            className="fixed inset-x-0 top-[72px] bottom-0 border-t border-ink-line bg-ink/95 backdrop-blur-xl lg:hidden"
           >
-            <ul className="mx-auto flex max-w-6xl flex-col gap-1 px-5 py-4">
-              {nav.map((item, i) => (
-                <motion.li
-                  key={item.href}
-                  initial={{ opacity: 0, x: -16 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.05 * i }}
-                >
+            <motion.ul
+              initial="hidden"
+              animate="show"
+              variants={stagger(0.06, 0.08)}
+              className="flex h-full flex-col gap-1 overflow-y-auto px-5 py-6"
+            >
+              {nav.map((item) => (
+                <motion.li key={item.href} variants={fadeUp}>
                   <a
                     href={item.href}
                     onClick={() => setOpen(false)}
-                    className="block py-2 text-lg font-semibold text-bone/80"
+                    className="flex items-center justify-between border-b border-ink-line/60 py-4 font-display text-3xl uppercase text-bone/85 active:text-blood"
                   >
                     {item.label}
+                    <FiArrowUpRight className="h-5 w-5 text-blood" />
                   </a>
                 </motion.li>
               ))}
-              <Button href="#planos" size="lg" className="mt-3" onClick={() => setOpen(false)}>
-                Quero começar
-              </Button>
-            </ul>
+              <motion.li variants={fadeUp} className="mt-6">
+                <Button
+                  href="#planos"
+                  size="lg"
+                  className="w-full"
+                  onClick={() => setOpen(false)}
+                >
+                  Quero começar
+                </Button>
+              </motion.li>
+            </motion.ul>
           </motion.nav>
         )}
       </AnimatePresence>

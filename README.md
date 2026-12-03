@@ -1,16 +1,49 @@
-# React + Vite
+# FORJA Performance — landing de vendas (exemplo)
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Landing page de consultoria fitness com React 19, Vite, Tailwind v4, Motion e react-icons.
+Conteúdo, marca e preços são **fictícios** — serve como referência de layout e animação.
 
-Currently, two official plugins are available:
+```bash
+npm install
+npm run dev      # http://localhost:5173
+npm test         # cálculos de preço (node:test)
+npm run build
+```
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Estrutura
 
-## React Compiler
+```
+src/
+  data/content.js     todo o copy, planos, FAQ e ícones — editar aqui, não nos componentes
+  lib/price.js        matemática de preço em centavos (PIX, parcelas, economia) + teste
+  lib/motion.js       variants compartilhados (fadeUp, scaleIn, stagger, revealOnce)
+  components/ui/      Reveal, Button, SectionHeading, Counter
+  components/         uma seção por arquivo, na ordem em que aparecem no App.jsx
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Animações
 
-## Expanding the Oxlint configuration
+| Onde | Efeito |
+|---|---|
+| Topo da página | barra de progresso de scroll (`useScroll` + `useSpring`) |
+| Canto inferior | anel com a % da página lida (`useMotionTemplate` + conic-gradient), clica e volta ao topo |
+| Navbar | fixa, entra de cima, ganha blur/borda ao rolar; no mobile abre painel em tela cheia com stagger e travando o scroll do body |
+| Hero | título em stagger por linha, parallax no scroll, card com tilt 3D no mouse, badges flutuando, glow pulsando |
+| Faixa | marquee infinito |
+| Benefícios | reveal em stagger, hover elevando o card, ícone girando |
+| Números | contadores animam ao entrar na tela |
+| Planos | pill de pagamento com `layoutId`, preço trocando com `AnimatePresence`, badge pulsando |
+| Como funciona | linha vertical que preenche conforme o scroll da seção |
+| App | mockup flutuando, telas em crossfade automático |
+| Depoimentos | grid em stagger, hover com leve rotação |
+| FAQ | acordeão com altura animada, ícone por pergunta e `+` girando 135° |
+| CTA final | gradiente cônico girando no fundo |
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Mobile
+
+- header fixo + `scroll-margin-top` nas âncoras (o conteúdo não fica escondido atrás dele);
+- planos e depoimentos viram carrossel com snap horizontal (`snap-row` em `index.css`) — rolagem nativa, com inércia;
+- reveal dispara com 15% do bloco visível, senão blocos altos nunca animam em tela de celular;
+- ícones vêm do `react-icons` (sem emoji).
+
+Tudo respeita `prefers-reduced-motion` via `<MotionConfig reducedMotion="user">` em `main.jsx`.

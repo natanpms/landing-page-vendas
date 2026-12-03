@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { appFeatures, brand } from '../data/content'
 import { fadeUp, stagger } from '../lib/motion'
 import Button from './ui/Button'
+import Check from './ui/Check'
 import { RevealGroup, RevealItem } from './ui/Reveal'
 
 const SCREENS = [
@@ -47,9 +48,7 @@ export default function AppShowcase() {
                 variants={fadeUp}
                 className="flex items-start gap-3 text-sm text-bone/70"
               >
-                <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-blood/15 text-[10px] text-blood">
-                  ✓
-                </span>
+                <Check className="mt-0.5" />
                 {f}
               </RevealItem>
             ))}

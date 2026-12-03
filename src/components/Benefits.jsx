@@ -30,9 +30,9 @@ export default function Benefits() {
             <div className="absolute inset-x-0 -top-24 h-24 bg-blood/40 blur-3xl transition-all duration-500 group-hover:top-0" />
             <motion.span
               whileHover={{ rotate: -10, scale: 1.1 }}
-              className="relative grid h-14 w-14 place-items-center rounded-2xl border border-ink-line bg-ink text-2xl"
+              className="relative grid h-14 w-14 place-items-center rounded-2xl border border-ink-line bg-ink text-blood"
             >
-              {b.icon}
+              <b.icon className="h-7 w-7" />
             </motion.span>
             <h3 className="relative mt-6 text-2xl">{b.title}</h3>
             <p className="relative mt-3 text-sm leading-relaxed text-bone/60">{b.text}</p>

@@ -19,7 +19,7 @@ export default function Marquee() {
             className="flex items-center gap-10 font-display text-2xl uppercase text-bone/35"
           >
             {item}
-            <span className="text-blood">◆</span>
+            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-blood" />
           </span>
         ))}
       </motion.div>

@@ -22,9 +22,12 @@ export const stagger = (staggerChildren = 0.08, delayChildren = 0) => ({
   show: { transition: { staggerChildren, delayChildren } },
 })
 
-/** Props de scroll-reveal: anima uma vez, quando ~25% do bloco entra na tela. */
+/**
+ * Props de scroll-reveal: anima uma vez, assim que 15% do bloco entra na tela.
+ * Threshold baixo porque em telas de celular um bloco alto nunca chega a 25% visível.
+ */
 export const revealOnce = {
   initial: 'hidden',
   whileInView: 'show',
-  viewport: { once: true, amount: 0.25 },
+  viewport: { once: true, amount: 0.15 },
 }
